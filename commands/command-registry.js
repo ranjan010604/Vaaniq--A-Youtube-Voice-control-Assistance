@@ -16,19 +16,39 @@
   }
 
   window.VAANIQ_COMMANDS = [
+    // ---- STOP / CANCEL: must come FIRST so "stop" kills any keep-loop ----
+    {
+      id: "STOP_ACTION",
+      phrases: [
+        /\bstop\b/,
+        /\bcancel\b/,
+        /\bhalt\b/,
+        /\bthat'?s?\s*enough\b/,
+        /\bnever\s*mind\b/
+      ]
+    },
+
     // ---- Search: MUST come before PLAY so "play X" doesn't get eaten ----
     {
       id: "SEARCH",
-      phrases: [/\bsearch\s+(for\s+)?(.+)/, /\bfind\s+(.+)/],
+      phrases: [
+        /\bsearch\s+(for\s+)?(.+)/,
+        /\bfind\s+(.+)/,
+        /\blook\s*up\s+(.+)/
+      ],
       getParameter: (t) => {
-        let q = after(t, "search") || after(t, "find");
+        let q = after(t, "search") || after(t, "find") || after(t, "look up");
         q = q.replace(/^for\s+/i, "").trim();
+        q = q.replace(/\s+on\s+youtube\s*$/i, "").trim();
+        q = q.replace(/\s+please\s*$/i, "").trim();
         return q;
       }
     },
 
+    // ---- Toggle play: BEFORE PLAY_BY_NAME so "play pause" is not a search ----
+    { id: "TOGGLE_PLAY", phrases: [/\btoggle\s*play\b/, /\bplay\s*pause\b/] },
+
     // ---- Play by name: "play <title>" ----
-    // Only fires when there is real text after "play".
     {
       id: "PLAY_BY_NAME",
       phrases: [/\bplay\s+(.+)/],
@@ -54,7 +74,45 @@
       phrases: [/\bdefault\s*(mode|view)\b/, /\bnormal\s*(mode|size|view)\b/]
     },
 
-    // ---- Scroll ----
+    // ---- Keep-scroll / keep-volume (MUST come before one-shot versions) ----
+    {
+      id: "KEEP_SCROLL_UP",
+      phrases: [
+        /\bkeep\s+scroll(ing)?\s+up\b/,
+        /\bscroll\s+up\s+continuously\b/,
+        /\bcontinuous\s+scroll\s+up\b/,
+        /\bauto\s+scroll\s+up\b/
+      ]
+    },
+    {
+      id: "KEEP_SCROLL_DOWN",
+      phrases: [
+        /\bkeep\s+scroll(ing)?\s+down\b/,
+        /\bscroll\s+down\s+continuously\b/,
+        /\bcontinuous\s+scroll\s+down\b/,
+        /\bauto\s+scroll\s+down\b/
+      ]
+    },
+    {
+      id: "KEEP_VOLUME_UP",
+      phrases: [
+        /\bkeep\s+(increasing|raising|boosting)\s+(the\s+)?volume\b/,
+        /\bvolume\s+(up\s+)?continuously\b/,
+        /\bcontinuous(ly)?\s+volume\s+up\b/,
+        /\bauto\s+volume\s+up\b/
+      ]
+    },
+    {
+      id: "KEEP_VOLUME_DOWN",
+      phrases: [
+        /\bkeep\s+(decreasing|lowering|reducing)\s+(the\s+)?volume\b/,
+        /\bvolume\s+down\s+continuously\b/,
+        /\bcontinuous(ly)?\s+volume\s+down\b/,
+        /\bauto\s+volume\s+down\b/
+      ]
+    },
+
+    // ---- Scroll (one-shot) ----
     { id: "SCROLL_DOWN",  phrases: [/\bscroll\s*down\b/, /\bpage\s*down\b/, /\bgo\s*down\b/] },
     { id: "SCROLL_UP",    phrases: [/\bscroll\s*up\b/,   /\bpage\s*up\b/,   /\bgo\s*up\b/] },
     { id: "SCROLL_TOP",   phrases: [/\bscroll\s*to\s*(the\s*)?top\b/, /\bgo\s*to\s*(the\s*)?top\b/, /\bback\s*to\s*top\b/] },
@@ -68,7 +126,7 @@
     },
     {
       id: "SEEK_BACKWARD",
-      phrases: [/\bback(ward)?\b/, /\brewind\b/],
+      phrases: [/\bbackward\b/, /\brewind\b/],
       getParameter: (t, s) => firstNumber(t, s.seekSeconds)
     },
 
@@ -90,13 +148,13 @@
     { id: "PREVIOUS_VIDEO", phrases: [/\bprevious\b/, /\bpervious\b/, /\bprev\b/] },
 
     // ---- Playback control ----
-    { id: "PAUSE", phrases: [/\bpause\b/, /\bstop\b/] },
+    { id: "PAUSE", phrases: [/\bpause\b/] },
 
-    // ---- Volume ----
+    // ---- Volume (one-shot) ----
     { id: "UNMUTE",      phrases: [/\bunmute\b/, /\bun-mute\b/] },
     { id: "MUTE",        phrases: [/\bmute\b/] },
-    { id: "VOLUME_UP",   phrases: [/\bvolume\s*up\b/, /\blouder\b/, /\bincrease volume\b/] },
-    { id: "VOLUME_DOWN", phrases: [/\bvolume\s*down\b/, /\bquieter\b/, /\bdecrease volume\b/] },
+    { id: "VOLUME_UP",   phrases: [/\bvolume\s*up\b/, /\blouder\b/, /\bincrease\s+volume\b/, /\braise\s+volume\b/] },
+    { id: "VOLUME_DOWN", phrases: [/\bvolume\s*down\b/, /\bquieter\b/, /\bdecrease\s+volume\b/, /\blower\s+volume\b/] },
 
     // ---- Replay / end ----
     {
@@ -110,9 +168,6 @@
 
     // ---- Fullscreen ----
     { id: "FULLSCREEN", phrases: [/\bfull\s*-?\s*screen\b/] },
-
-    // ---- Toggle play (before PLAY) ----
-    { id: "TOGGLE_PLAY", phrases: [/\btoggle\s*play\b/, /\bplay\s*pause\b/] },
 
     // ---- Play / resume (last, generic) ----
     { id: "PLAY", phrases: [/\bplay\b/, /\bresume\b/] }

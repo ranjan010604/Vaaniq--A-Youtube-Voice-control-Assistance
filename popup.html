@@ -1,49 +1,867 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Vaaniq Settings</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Vaaniq</title>
+
   <style>
-    body { width: 340px; font-family: "Segoe UI", sans-serif; background: #1c1c22; color: #fff; padding: 12px; margin: 0; }
-    h3 { margin: 0 0 8px 0; }
-    label { display: block; font-size: 12px; margin-top: 10px; margin-bottom: 4px; color: #b8b8c0; }
-    input { width: 100%; padding: 6px; border-radius: 6px; border: 1px solid #3a3a45; background: #26262e; color: #fff; box-sizing: border-box; }
-    button { margin-top: 14px; width: 100%; padding: 8px; border: none; border-radius: 6px; background: #6c5ce7; color: #fff; cursor: pointer; font-weight: 600; }
-    button:disabled { opacity: 0.6; cursor: wait; }
-    button.ok { background: #4cd137; }
-    .hint { font-size: 11px; color: #8a8a95; margin-top: 4px; }
-    .divider { margin: 14px 0 10px 0; border-top: 1px solid #2f2f3a; padding-top: 10px; }
-    .divider h4 { margin: 0 0 6px 0; font-size: 12px; color: #b8b8c0; text-transform: uppercase; letter-spacing: 0.5px; }
-    .cmd-list { display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
-    .cmd-group { background: #26262e; border-radius: 8px; padding: 8px 10px; }
-    .cmd-group .title { font-weight: 700; font-size: 12px; color: #a29bfe; margin-bottom: 4px; }
-    .cmd-group .phrases { font-size: 11px; color: #d0d0d8; line-height: 1.6; }
-    .cmd-group .phrases code { background: #1c1c22; padding: 1px 5px; border-radius: 4px; color: #ffeaa7; font-size: 11px; }
-    .cmd-list::-webkit-scrollbar { width: 6px; }
-    .cmd-list::-webkit-scrollbar-thumb { background: #3a3a45; border-radius: 3px; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 340px;
+      min-height: 500px;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      position: relative;
+      overflow: hidden;
+
+      padding: 14px;
+
+      font-family:
+        Inter,
+        "Segoe UI",
+        -apple-system,
+        BlinkMacSystemFont,
+        Roboto,
+        Arial,
+        sans-serif;
+
+      color: #26314d;
+
+      /* WATER GLASS BACKGROUND */
+      background:
+        radial-gradient(
+          circle at 8% 5%,
+          rgba(255, 255, 255, 0.98) 0,
+          rgba(255, 255, 255, 0.55) 20%,
+          transparent 45%
+        ),
+        radial-gradient(
+          circle at 92% 10%,
+          rgba(180, 202, 255, 0.48) 0,
+          transparent 42%
+        ),
+        radial-gradient(
+          circle at 15% 92%,
+          rgba(200, 222, 255, 0.52) 0,
+          transparent 45%
+        ),
+        radial-gradient(
+          circle at 90% 88%,
+          rgba(221, 207, 255, 0.45) 0,
+          transparent 42%
+        ),
+        linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.90),
+          rgba(235, 243, 255, 0.70) 45%,
+          rgba(218, 230, 255, 0.78)
+        );
+
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+
+      border: 1px solid rgba(255, 255, 255, 0.80);
+
+      border-radius: 20px;
+
+      box-shadow:
+        0 20px 45px rgba(74, 94, 140, 0.18),
+        0 5px 15px rgba(65, 83, 130, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.30);
+    }
+
+    /* Water reflection */
+    body::before {
+      content: "";
+
+      position: absolute;
+
+      width: 250px;
+      height: 250px;
+
+      top: -120px;
+      left: -100px;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.90) 0%,
+          rgba(255, 255, 255, 0.32) 35%,
+          transparent 72%
+        );
+
+      filter: blur(18px);
+
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+
+      position: absolute;
+
+      width: 230px;
+      height: 230px;
+
+      right: -120px;
+      bottom: -120px;
+
+      background:
+        radial-gradient(
+          circle,
+          rgba(184, 205, 255, 0.35) 0%,
+          rgba(218, 205, 255, 0.18) 40%,
+          transparent 40%
+        );
+
+      filter: blur(22px);
+
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      margin-bottom: 13px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 13px;
+
+      color: #5545a7;
+
+      font-size: 18px;
+      font-weight: 800;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.85),
+          rgba(218, 222, 255, 0.50)
+        );
+
+      border: 1px solid rgba(255, 255, 255, 0.85);
+
+      box-shadow:
+        0 8px 18px rgba(92, 87, 170, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+
+      color: #20294a;
+    }
+
+    .brand-subtitle {
+      font-size: 10px;
+      font-weight: 600;
+
+      color: #6c7693;
+    }
+
+    /* =========================
+       STATUS
+    ========================= */
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+
+      padding: 6px 9px;
+
+      border-radius: 999px;
+
+      font-size: 10px;
+      font-weight: 700;
+
+      color: #5b6680;
+
+      background: rgba(255, 255, 255, 0.48);
+
+      border: 1px solid rgba(255, 255, 255, 0.72);
+
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.80);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: #aab4c8;
+
+      box-shadow:
+        0 0 0 3px rgba(170, 180, 200, 0.12);
+    }
+
+    .status-dot.active {
+      background: #62c995;
+
+      box-shadow:
+        0 0 0 3px rgba(98, 201, 149, 0.14),
+        0 0 9px rgba(98, 201, 149, 0.30);
+    }
+
+    /* =========================
+       GLASS SECTION
+    ========================= */
+
+    .section {
+      margin-bottom: 12px;
+      padding: 13px;
+
+      border-radius: 16px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.62),
+          rgba(255, 255, 255, 0.32)
+        );
+
+      border: 1px solid rgba(255, 255, 255, 0.72);
+
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+
+      box-shadow:
+        0 10px 25px rgba(82, 99, 145, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.90),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.20);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      margin-bottom: 10px;
+
+      font-size: 12px;
+      font-weight: 800;
+
+      color: #293453;
+    }
+
+    .section-hint {
+      font-size: 9px;
+      font-weight: 600;
+
+      color: #7a849d;
+    }
+
+    /* =========================
+       LABELS
+    ========================= */
+
+    label {
+      display: block;
+
+      margin-bottom: 6px;
+
+      font-size: 10px;
+      font-weight: 700;
+
+      color: #5c6782;
+    }
+
+    /* =========================
+       INPUTS
+    ========================= */
+
+    input,
+    select {
+      width: 100%;
+      height: 38px;
+
+      padding: 0 11px;
+
+      border-radius: 11px;
+
+      outline: none;
+
+      font-size: 12px;
+      font-weight: 600;
+
+      color: #202a47;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.74),
+          rgba(245, 248, 255, 0.48)
+        );
+
+      border: 1px solid rgba(255, 255, 255, 0.82);
+
+      box-shadow:
+        inset 0 1px 2px rgba(80, 98, 145, 0.05),
+        0 3px 8px rgba(80, 96, 145, 0.05);
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+    }
+
+    input::placeholder {
+      color: #9aa4b8;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: rgba(118, 101, 216, 0.55);
+
+      background:
+        rgba(255, 255, 255, 0.84);
+
+      box-shadow:
+        0 0 0 3px rgba(118, 101, 216, 0.10),
+        inset 0 1px 2px rgba(80, 98, 145, 0.05);
+    }
+
+    select {
+      cursor: pointer;
+    }
+
+    /* =========================
+       ROW
+    ========================= */
+
+    .row {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 9px;
+    }
+
+    /* =========================
+       SAVE BUTTON
+       IMPORTANT: ID = save
+    ========================= */
+
+    #save {
+      width: 100%;
+
+      height: 39px;
+
+      margin-top: 10px;
+
+      border: 1px solid rgba(255, 255, 255, 0.35);
+
+      border-radius: 11px;
+
+      cursor: pointer;
+
+      font-size: 12px;
+      font-weight: 800;
+
+      color: #ffffff;
+
+      background:
+        linear-gradient(
+          135deg,
+          #7664d8,
+          #6552c5
+        );
+
+      box-shadow:
+        0 8px 18px rgba(101, 82, 197, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+      transition:
+        transform 0.16s ease,
+        box-shadow 0.16s ease,
+        filter 0.16s ease;
+    }
+
+    #save:hover {
+      transform: translateY(-1px);
+
+      filter: brightness(1.04);
+
+      box-shadow:
+        0 10px 22px rgba(101, 82, 197, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    #save:active {
+      transform: translateY(1px);
+    }
+
+    #save:disabled {
+      cursor: wait;
+      opacity: 0.70;
+      transform: none;
+    }
+
+    /* Save success */
+    #save.ok {
+      background:
+        linear-gradient(
+          135deg,
+          #58b98a,
+          #43a875
+        );
+
+      box-shadow:
+        0 8px 18px rgba(67, 168, 117, 0.22);
+    }
+
+    /* =========================
+       COMMAND CHEATSHEET
+    ========================= */
+
+    .commands-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      margin-bottom: 9px;
+    }
+
+    .command-count {
+      padding: 4px 7px;
+
+      border-radius: 999px;
+
+      font-size: 9px;
+      font-weight: 800;
+
+      color: #6554ad;
+
+      background:
+        rgba(232, 226, 255, 0.55);
+
+      border: 1px solid rgba(255, 255, 255, 0.70);
+    }
+
+    /*
+      IMPORTANT:
+      popup.js expects #cmdList
+    */
+
+    #cmdList {
+      max-height: 210px;
+
+      overflow-y: auto;
+
+      padding-right: 3px;
+    }
+
+    .cmd-group {
+      margin-bottom: 8px;
+
+      padding: 9px 10px;
+
+      border-radius: 11px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.60),
+          rgba(244, 247, 255, 0.36)
+        );
+
+      border: 1px solid rgba(255, 255, 255, 0.68);
+
+      box-shadow:
+        0 4px 10px rgba(75, 91, 140, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.82);
+    }
+
+    .cmd-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .cmd-group .title {
+      margin-bottom: 4px;
+
+      font-size: 10px;
+      font-weight: 800;
+
+      color: #303a58;
+    }
+
+    .cmd-group .phrases {
+      line-height: 1.55;
+
+      font-size: 9px;
+
+      color: #7b859d;
+    }
+
+    .cmd-group code {
+      font-family:
+        "SFMono-Regular",
+        Consolas,
+        "Liberation Mono",
+        monospace;
+
+      font-size: 8.5px;
+
+      color: #6254a9;
+
+      background:
+        rgba(235, 231, 255, 0.45);
+
+      border-radius: 4px;
+
+      padding: 2px 4px;
+    }
+
+    /* =========================
+       MICROPHONE INFO
+    ========================= */
+
+    .mic-card {
+      display: flex;
+      align-items: center;
+
+      gap: 10px;
+
+      padding: 10px;
+
+      margin-bottom: 12px;
+
+      border-radius: 14px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.62),
+          rgba(228, 236, 255, 0.40)
+        );
+
+      border: 1px solid rgba(255, 255, 255, 0.76);
+
+      box-shadow:
+        0 8px 18px rgba(77, 95, 145, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    .mic-icon {
+      width: 36px;
+      height: 36px;
+
+      flex-shrink: 0;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 12px;
+
+      font-size: 17px;
+
+      color: #5c4caf;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(245, 242, 255, 0.82),
+          rgba(217, 225, 255, 0.55)
+        );
+
+      border: 1px solid rgba(255, 255, 255, 0.82);
+
+      box-shadow:
+        0 5px 12px rgba(91, 78, 178, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .mic-info {
+      display: flex;
+      flex-direction: column;
+
+      gap: 2px;
+    }
+
+    .mic-title {
+      font-size: 11px;
+      font-weight: 800;
+
+      color: #303a58;
+    }
+
+    .mic-description {
+      font-size: 9px;
+      line-height: 1.35;
+
+      color: #7a849c;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    .footer {
+      text-align: center;
+
+      margin-top: 4px;
+
+      font-size: 9px;
+      font-weight: 600;
+
+      color: #8b95aa;
+    }
+
+    .footer strong {
+      color: #6656b2;
+    }
+
+    /* =========================
+       SCROLLBAR
+    ========================= */
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background:
+        rgba(110, 120, 155, 0.25);
+
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background:
+        rgba(110, 120, 155, 0.40);
+    }
   </style>
 </head>
+
 <body>
-  <h3>🎙 Vaaniq</h3>
 
-  <label>Wake Word (optional)</label>
-  <input id="wakeWord" placeholder="hey vaaniq" />
-  <div class="hint">You don't need to say it - clicking Start Listening already activates the mic.</div>
+  <!-- HEADER -->
+  <div class="header">
 
-  <label>Default Seek Seconds</label>
-  <input id="seekSeconds" type="number" min="1" step="1" />
+    <div class="brand">
 
-  <label>Recognition Language</label>
-  <input id="language" placeholder="en-IN" />
-  <div class="hint">Examples: en-US, en-IN, en-GB, hi-IN, es-ES</div>
+      <div class="brand-icon">
+        V
+      </div>
 
-  <button id="save">Save Settings</button>
+      <div class="brand-text">
+        <div class="brand-name">
+          Vaaniq
+        </div>
 
-  <div class="divider">
-    <h4>Available Voice Commands</h4>
-    <div class="cmd-list" id="cmdList"></div>
+        <div class="brand-subtitle">
+          Voice control for YouTube
+        </div>
+      </div>
+
+    </div>
+
+    <div class="status">
+      <span class="status-dot" id="statusDot"></span>
+      Ready
+    </div>
+
   </div>
 
+
+  <!-- MICROPHONE INFO -->
+  <div class="mic-card">
+
+    <div class="mic-icon">
+      🎙
+    </div>
+
+    <div class="mic-info">
+
+      <div class="mic-title">
+        Voice Assistant
+      </div>
+
+      <div class="mic-description">
+        Use your voice to control YouTube playback.
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- SETTINGS -->
+  <div class="section">
+
+    <div class="section-title">
+      <span>Voice Settings</span>
+      <span class="section-hint">Local</span>
+    </div>
+
+
+    <!-- Wake Word -->
+    <div class="field">
+
+      <label for="wakeWord">
+        Wake word
+      </label>
+
+      <input
+        id="wakeWord"
+        type="text"
+        placeholder="hey vaaniq"
+        autocomplete="off"
+      >
+
+    </div>
+
+
+    <div style="height: 9px;"></div>
+
+
+    <!-- Seek + Language -->
+    <div class="row">
+
+      <div class="field">
+
+        <label for="seekSeconds">
+          Seek seconds
+        </label>
+
+        <input
+          id="seekSeconds"
+          type="number"
+          min="1"
+          max="600"
+          placeholder="10"
+        >
+
+      </div>
+
+
+      <div class="field">
+
+        <label for="language">
+          Language
+        </label>
+
+        <select id="language">
+
+          <option value="en-IN">
+            English India
+          </option>
+
+          <option value="en-US">
+            English US
+          </option>
+
+          <option value="en-GB">
+            English UK
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+
+    <!-- IMPORTANT: popup.js expects id="save" -->
+    <button
+      id="save"
+      type="button"
+    >
+      Save Settings
+    </button>
+
+  </div>
+
+
+  <!-- COMMAND CHEATSHEET -->
+  <div class="section">
+
+    <div class="commands-header">
+
+      <div
+        class="section-title"
+        style="margin: 0;"
+      >
+        Voice Commands
+      </div>
+
+      <div
+        class="command-count"
+        id="commandCount"
+      >
+        Commands
+      </div>
+
+    </div>
+
+
+    <!-- IMPORTANT: popup.js expects id="cmdList" -->
+    <div id="cmdList"></div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Powered by <strong>Vaaniq</strong>
+  </div>
+
+
   <script src="popup.js"></script>
+
 </body>
 </html>
+```

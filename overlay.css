@@ -1,41 +1,817 @@
+/* =========================================
+   VAANIQ GLASS OVERLAY — APPLE-STYLE PRO
+   40% TRANSLUCENT · RESPONSIVE · 6-BUTTON SCROLL
+   Company logo replaces mic icon · refined type scale
+   + DARK THEME (auto + manual override)
+========================================= */
+
+/* =========================================
+   THEME TOKENS — LIGHT (default)
+========================================= */
+
 #vaaniq-overlay {
-    position: fixed;
-    top: 80px;
-    right: 20px;
-    width: 230px;
-    background: rgba(28, 28, 34, 0.95);
-    color: #fff;
-    font-family: "Segoe UI", sans-serif;
-    font-size: 12px;
-    border-radius: 12px;
-    padding: 10px;
-    z-index: 2147483647;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-    user-select: none;
+  /* text */
+  --vq-text-primary: #1d1d1f;
+  --vq-text-secondary: #48484a;
+  --vq-text-tertiary: #6e6e73;
+  --vq-text-button: #2c2c2e;
+
+  /* brand */
+  --vq-brand: #5a4bc0;
+  --vq-brand-hover: #4a3aa8;
+  --vq-brand-gradient: linear-gradient(145deg, #7a6ce0 0%, #5c4bc4 55%, #4a3aa8 100%);
+  --vq-primary-gradient: linear-gradient(135deg, #6f61d6 0%, #5a4bc0 60%, #4a3aa8 100%);
+  --vq-danger-gradient: linear-gradient(135deg, #ff6b57, #e8432f);
+
+  /* status */
+  --vq-status: #34c759;
+
+  /* surfaces */
+  --vq-glass-bg:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(255, 255, 255, 0.80) 0%,
+      rgba(255, 255, 255, 0.28) 35%,
+      transparent 65%
+    ),
+    radial-gradient(
+      circle at 100% 20%,
+      rgba(200, 215, 255, 0.35),
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.42),
+      rgba(235, 240, 255, 0.34)
+    );
+
+  --vq-border: rgba(255, 255, 255, 0.72);
+  --vq-reflection: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.28) 45%,
+    transparent 75%
+  );
+
+  /* shadows */
+  --vq-shadow-outer:
+    0 16px 40px rgba(0, 0, 0, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.10);
+  --vq-shadow-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+
+  /* button surfaces */
+  --vq-btn-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62),
+    rgba(235, 240, 252, 0.40)
+  );
+  --vq-btn-bg-hover: rgba(255, 255, 255, 0.75);
+  --vq-btn-border: rgba(255, 255, 255, 0.65);
+  --vq-btn-shadow:
+    0 2px 6px rgba(60, 70, 110, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.80);
+  --vq-btn-shadow-hover:
+    0 4px 10px rgba(60, 70, 110, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  --vq-btn-shadow-active: 0 1px 4px rgba(60, 70, 110, 0.08);
+
+  /* transcript */
+  --vq-transcript-bg: rgba(255, 255, 255, 0.34);
+  --vq-transcript-border: rgba(255, 255, 255, 0.60);
+  --vq-transcript-inset: inset 0 1px 1px rgba(255, 255, 255, 0.55);
+
+  /* toggle */
+  --vq-toggle-color: #6e6e73;
+  --vq-toggle-hover-color: #1d1d1f;
+  --vq-toggle-hover-bg: rgba(255, 255, 255, 0.55);
+
+  /* selection */
+  --vq-selection-bg: rgba(90, 75, 192, 0.25);
+
+  /* scrollbar */
+  --vq-scrollbar-thumb: rgba(90, 75, 192, 0.35);
+}
+
+/* =========================================
+   THEME TOKENS — DARK (auto by system)
+========================================= */
+
+@media (prefers-color-scheme: dark) {
+  #vaaniq-overlay {
+    --vq-text-primary: #f5f5f7;
+    --vq-text-secondary: #c7c7cc;
+    --vq-text-tertiary: #9a9aa0;
+    --vq-text-button: #e5e5ea;
+
+    --vq-brand: #8b7ff0;
+    --vq-brand-hover: #a99ff5;
+    --vq-brand-gradient: linear-gradient(145deg, #8b7ff0 0%, #6f61d6 55%, #5a4bc0 100%);
+    --vq-primary-gradient: linear-gradient(135deg, #8b7ff0 0%, #6f61d6 60%, #5a4bc0 100%);
+    --vq-danger-gradient: linear-gradient(135deg, #ff7a68, #e8432f);
+
+    --vq-status: #30d158;
+
+    --vq-glass-bg:
+      radial-gradient(
+        circle at 10% 0%,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.05) 35%,
+        transparent 65%
+      ),
+      radial-gradient(
+        circle at 100% 20%,
+        rgba(120, 130, 220, 0.22),
+        transparent 60%
+      ),
+      repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.035) 0px,
+        rgba(255, 255, 255, 0.035) 1px,
+        transparent 1px,
+        transparent 4px
+      ),
+      linear-gradient(
+        135deg,
+        rgba(40, 40, 58, 0.42),
+        rgba(28, 28, 42, 0.38)
+      );
+
+    --vq-border: rgba(255, 255, 255, 0.18);
+    --vq-reflection: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.06) 45%,
+      transparent 75%
+    );
+
+    --vq-shadow-outer:
+      0 16px 40px rgba(0, 0, 0, 0.55),
+      0 4px 12px rgba(0, 0, 0, 0.35);
+    --vq-shadow-inset:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+
+    --vq-btn-bg: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.10),
+      rgba(255, 255, 255, 0.04)
+    );
+    --vq-btn-bg-hover: rgba(255, 255, 255, 0.16);
+    --vq-btn-border: rgba(255, 255, 255, 0.14);
+    --vq-btn-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.30),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --vq-btn-shadow-hover:
+      0 4px 12px rgba(0, 0, 0, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    --vq-btn-shadow-active: 0 1px 4px rgba(0, 0, 0, 0.30);
+
+    --vq-transcript-bg: rgba(255, 255, 255, 0.07);
+    --vq-transcript-border: rgba(255, 255, 255, 0.12);
+    --vq-transcript-inset: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+    --vq-toggle-color: #9a9aa0;
+    --vq-toggle-hover-color: #f5f5f7;
+    --vq-toggle-hover-bg: rgba(255, 255, 255, 0.12);
+
+    --vq-selection-bg: rgba(139, 127, 240, 0.35);
+
+    --vq-scrollbar-thumb: rgba(139, 127, 240, 0.45);
   }
-  #vaaniq-header { display: flex; align-items: center; gap: 6px; cursor: move; margin-bottom: 8px; }
-  #vaaniq-title { flex: 1; font-weight: 700; }
-  #vaaniq-mic.active { animation: vaaniq-pulse 1s infinite; }
-  @keyframes vaaniq-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-  #vaaniq-status { width: 8px; height: 8px; border-radius: 50%; background: #4cd137; display: inline-block; }
-  #vaaniq-toggle { cursor: pointer; padding: 0 4px; }
-  #vaaniq-overlay.vaaniq-collapsed #vaaniq-transcript,
-  #vaaniq-overlay.vaaniq-collapsed #vaaniq-buttons,
-  #vaaniq-overlay.vaaniq-collapsed #vaaniq-mic-toggle { display: none; }
-  #vaaniq-mic-toggle {
-    width: 100%; padding: 8px; border: none; border-radius: 8px;
-    background: #6c5ce7; color: #fff; cursor: pointer; font-weight: 600;
-    margin-bottom: 8px;
+}
+
+/* =========================================
+   MANUAL DARK OVERRIDE — .vaaniq-dark
+   (add this class to #vaaniq-overlay)
+========================================= */
+
+#vaaniq-overlay.vaaniq-dark {
+  --vq-text-primary: #f5f5f7;
+  --vq-text-secondary: #c7c7cc;
+  --vq-text-tertiary: #9a9aa0;
+  --vq-text-button: #e5e5ea;
+
+  --vq-brand: #8b7ff0;
+  --vq-brand-hover: #a99ff5;
+  --vq-brand-gradient: linear-gradient(145deg, #8b7ff0 0%, #6f61d6 55%, #5a4bc0 100%);
+  --vq-primary-gradient: linear-gradient(135deg, #8b7ff0 0%, #6f61d6 60%, #5a4bc0 100%);
+  --vq-danger-gradient: linear-gradient(135deg, #ff7a68, #e8432f);
+
+  --vq-status: #30d158;
+
+  --vq-glass-bg:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.05) 35%,
+      transparent 65%
+    ),
+    radial-gradient(
+      circle at 100% 20%,
+      rgba(120, 130, 220, 0.22),
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(40, 40, 58, 0.42),
+      rgba(28, 28, 42, 0.38)
+    );
+
+  --vq-border: rgba(255, 255, 255, 0.18);
+  --vq-reflection: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 45%,
+    transparent 75%
+  );
+
+  --vq-shadow-outer:
+    0 16px 40px rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+  --vq-shadow-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+
+  --vq-btn-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.10),
+    rgba(255, 255, 255, 0.04)
+  );
+  --vq-btn-bg-hover: rgba(255, 255, 255, 0.16);
+  --vq-btn-border: rgba(255, 255, 255, 0.14);
+  --vq-btn-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --vq-btn-shadow-hover:
+    0 4px 12px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --vq-btn-shadow-active: 0 1px 4px rgba(0, 0, 0, 0.30);
+
+  --vq-transcript-bg: rgba(255, 255, 255, 0.07);
+  --vq-transcript-border: rgba(255, 255, 255, 0.12);
+  --vq-transcript-inset: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+  --vq-toggle-color: #9a9aa0;
+  --vq-toggle-hover-color: #f5f5f7;
+  --vq-toggle-hover-bg: rgba(255, 255, 255, 0.12);
+
+  --vq-selection-bg: rgba(139, 127, 240, 0.35);
+
+  --vq-scrollbar-thumb: rgba(139, 127, 240, 0.45);
+}
+
+/* =========================================
+   OVERLAY SHELL
+========================================= */
+
+#vaaniq-overlay {
+  position: fixed;
+  top: clamp(16px, 3vh, 40px);
+  right: clamp(8px, 1.5vw, 24px);
+
+  width: clamp(170px, 24vw, 290px);
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 40px);
+  overflow: hidden;
+
+  padding: clamp(6px, 1vw, 13px);
+
+  color: var(--vq-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: clamp(10px, 1.05vw, 13px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+
+  background: var(--vq-glass-bg);
+
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+
+  border: 1px solid var(--vq-border);
+  border-radius: clamp(12px, 1.3vw, 18px);
+
+  z-index: 2147483647;
+
+  box-shadow: var(--vq-shadow-outer), var(--vq-shadow-inset);
+
+  user-select: none;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: background 0.3s ease, border-color 0.3s ease,
+              box-shadow 0.3s ease, color 0.3s ease;
+}
+
+#vaaniq-overlay > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   SOFT GLASS REFLECTION
+========================================= */
+
+#vaaniq-overlay::before {
+  content: "";
+  position: absolute;
+
+  width: clamp(80px, 60%, 150px);
+  height: clamp(55px, 40%, 100px);
+
+  top: -55px;
+  left: -40px;
+
+  background: var(--vq-reflection);
+
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: 1;
+
+  transition: background 0.3s ease;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+#vaaniq-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, 0.8vw, 9px);
+  cursor: move;
+  margin-bottom: clamp(5px, 0.8vw, 9px);
+  padding: clamp(1px, 0.3vw, 3px) clamp(1px, 0.3vw, 3px);
+  flex-shrink: 0;
+}
+
+/* =========================================
+   COMPANY LOGO (replaces mic icon)
+========================================= */
+
+#vaaniq-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+
+  font-size: clamp(11px, 1.35vw, 15px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+
+  flex-shrink: 0;
+
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 50%;
+
+  background: var(--vq-brand-gradient);
+
+  box-shadow:
+    0 2px 6px rgba(74, 58, 168, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              background 0.3s ease;
+}
+
+#vaaniq-mic svg {
+  width: 1.1em;
+  height: 1.1em;
+  display: block;
+}
+
+#vaaniq-mic.active {
+  animation: vaaniq-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes vaaniq-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      0 2px 6px rgba(74, 58, 168, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
   }
-  #vaaniq-mic-toggle.vaaniq-mic-on { background: #e84118; }
-  #vaaniq-transcript {
-    min-height: 28px; font-size: 11px; color: #c8c8d0;
-    margin-bottom: 8px; word-break: break-word;
+  50% {
+    transform: scale(1.06);
+    box-shadow:
+      0 4px 12px rgba(92, 75, 196, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
   }
-  #vaaniq-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+#vaaniq-title {
+  flex: 1;
+  min-width: 0;
+
+  font-weight: 700;
+  color: var(--vq-text-primary);
+  letter-spacing: -0.02em;
+
+  font-size: clamp(14px, 1.65vw, 19px);
+  line-height: 1.1;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  transition: color 0.3s ease;
+}
+
+/* =========================================
+   STATUS DOT
+========================================= */
+
+#vaaniq-status {
+  width: clamp(6px, 0.8vw, 10px);
+  height: clamp(6px, 0.8vw, 10px);
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--vq-status);
+  display: inline-block;
+  box-shadow:
+    0 0 0 clamp(2px, 0.3vw, 3px) rgba(52, 199, 89, 0.16),
+    0 0 8px rgba(52, 199, 89, 0.28);
+  transition: background 0.3s ease;
+}
+
+/* =========================================
+   COLLAPSE TOGGLE
+========================================= */
+
+#vaaniq-toggle {
+  cursor: pointer;
+  padding: clamp(2px, 0.5vw, 5px) clamp(3px, 0.7vw, 7px);
+  color: var(--vq-toggle-color);
+  border-radius: clamp(5px, 0.7vw, 8px);
+  flex-shrink: 0;
+
+  font-size: clamp(12px, 1.45vw, 16px);
+  line-height: 1;
+  font-weight: 500;
+
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#vaaniq-toggle:hover {
+  color: var(--vq-toggle-hover-color);
+  background: var(--vq-toggle-hover-bg);
+}
+
+/* =========================================
+   COLLAPSED STATE
+========================================= */
+
+#vaaniq-overlay.vaaniq-collapsed #vaaniq-transcript,
+#vaaniq-overlay.vaaniq-collapsed #vaaniq-buttons,
+#vaaniq-overlay.vaaniq-collapsed #vaaniq-mic-toggle {
+  display: none;
+}
+
+/* =========================================
+   MICROPHONE TOGGLE
+========================================= */
+
+#vaaniq-mic-toggle {
+  width: 100%;
+  padding: clamp(5px, 0.95vw, 10px);
+
+  border: none;
+  border-radius: clamp(7px, 0.9vw, 11px);
+
+  background: var(--vq-primary-gradient);
+
+  color: #ffffff;
+  cursor: pointer;
+
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: clamp(10px, 1.1vw, 13px);
+
+  margin-bottom: clamp(5px, 0.9vw, 9px);
+
+  box-shadow:
+    0 4px 14px rgba(90, 75, 192, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+              filter 0.15s ease, background 0.3s ease;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+#vaaniq-mic-toggle:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 6px 18px rgba(90, 75, 192, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+#vaaniq-mic-toggle:active {
+  transform: translateY(1px);
+}
+
+#vaaniq-mic-toggle.vaaniq-mic-on {
+  background: var(--vq-danger-gradient);
+  box-shadow:
+    0 4px 14px rgba(232, 67, 47, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+/* =========================================
+   TRANSCRIPT
+========================================= */
+
+#vaaniq-transcript {
+  min-height: clamp(18px, 2.5vw, 30px);
+  max-height: clamp(36px, 8vh, 70px);
+  overflow-y: auto;
+
+  padding: clamp(4px, 0.85vw, 9px) clamp(5px, 0.95vw, 10px);
+
+  font-size: clamp(9px, 1vw, 12px);
+  letter-spacing: -0.005em;
+  color: var(--vq-text-secondary);
+
+  margin-bottom: clamp(5px, 0.9vw, 9px);
+  word-break: break-word;
+  line-height: 1.4;
+
+  border-radius: clamp(7px, 0.95vw, 11px);
+
+  background: var(--vq-transcript-bg);
+  border: 1px solid var(--vq-transcript-border);
+
+  box-shadow: var(--vq-transcript-inset);
+
+  flex-shrink: 0;
+
+  transition: background 0.3s ease, border-color 0.3s ease,
+              color 0.3s ease;
+}
+
+/* =========================================
+   BUTTON GRID — shows 6 by default (3×2)
+========================================= */
+
+#vaaniq-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(4px, 0.7vw, 8px);
+
+  max-height: calc(3 * (clamp(24px, 4vw, 36px) + clamp(4px, 0.7vw, 8px)));
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-right: clamp(1px, 0.3vw, 3px);
+}
+
+#vaaniq-buttons::-webkit-scrollbar {
+  width: clamp(3px, 0.5vw, 6px);
+}
+#vaaniq-buttons::-webkit-scrollbar-thumb {
+  background: var(--vq-scrollbar-thumb);
+  border-radius: 6px;
+}
+#vaaniq-buttons::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================================
+   COMMAND BUTTONS
+========================================= */
+
+.vaaniq-btn {
+  min-height: clamp(24px, 4vw, 36px);
+  padding: clamp(3px, 0.8vw, 8px) clamp(3px, 0.55vw, 6px);
+
+  border: 1px solid var(--vq-btn-border);
+  border-radius: clamp(6px, 0.85vw, 10px);
+
+  background: var(--vq-btn-bg);
+
+  color: var(--vq-text-button);
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: clamp(9px, 1vw, 12px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  box-shadow: var(--vq-btn-shadow);
+
+  transition: transform 0.15s ease, background 0.15s ease,
+              box-shadow 0.15s ease, color 0.15s ease,
+              border-color 0.3s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vaaniq-btn:hover {
+  transform: translateY(-1px);
+  background: var(--vq-btn-bg-hover);
+  color: var(--vq-brand);
+  box-shadow: var(--vq-btn-shadow-hover);
+}
+
+.vaaniq-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--vq-btn-shadow-active);
+}
+
+/* =========================================
+   FLASH / ACTIVE COMMAND
+========================================= */
+
+.vaaniq-btn.vaaniq-flash {
+  background: linear-gradient(135deg, #7a6ce0 0%, #5a4bc0 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.40);
+  box-shadow:
+    0 4px 12px rgba(90, 75, 192, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+#vaaniq-overlay ::selection {
+  background: var(--vq-selection-bg);
+  color: var(--vq-text-primary);
+}
+
+/* =========================================
+   BREAKPOINTS — MOBILE / TABLET / LAPTOP / DESKTOP
+========================================= */
+
+@media (min-width: 1440px) {
+  #vaaniq-overlay {
+    width: clamp(250px, 18vw, 310px);
+    top: clamp(20px, 3vh, 44px);
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  #vaaniq-overlay {
+    width: clamp(210px, 22vw, 270px);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  #vaaniq-overlay {
+    width: clamp(195px, 30vw, 245px);
+    top: clamp(20px, 3vh, 40px);
+    right: clamp(10px, 2vw, 20px);
+  }
+  #vaaniq-title {
+    font-size: clamp(15px, 1.9vw, 18px);
+  }
+  #vaaniq-mic {
+    font-size: clamp(12px, 1.5vw, 14px);
+  }
+  #vaaniq-mic-toggle,
+  #vaaniq-transcript,
   .vaaniq-btn {
-    padding: 6px 4px; border: none; border-radius: 6px;
-    background: #2f2f3a; color: #fff; cursor: pointer; font-size: 11px;
+    font-size: clamp(10px, 1.4vw, 12px);
   }
-  .vaaniq-btn:hover { background: #3a3a48; }
-  .vaaniq-btn.vaaniq-flash { background: #6c5ce7; }
+  #vaaniq-buttons {
+    max-height: calc(3 * (clamp(28px, 4.5vw, 38px) + clamp(4px, 0.8vw, 8px)));
+  }
+  .vaaniq-btn {
+    min-height: clamp(28px, 4.5vw, 38px);
+  }
+}
+
+@media (max-width: 599px) {
+  #vaaniq-overlay {
+    width: clamp(180px, 55vw, 245px);
+    top: 24px;
+    right: 12px;
+    max-height: calc(100vh - 40px);
+  }
+  #vaaniq-title {
+    font-size: clamp(13px, 2.6vw, 16px);
+  }
+}
+
+@media (max-width: 420px) {
+  #vaaniq-overlay {
+    width: clamp(172px, 70vw, 235px);
+    top: 18px;
+    right: 10px;
+    padding: 7px;
+    border-radius: 12px;
+  }
+  #vaaniq-buttons {
+    gap: 4px;
+    max-height: calc(3 * (26px + 4px));
+  }
+  .vaaniq-btn {
+    min-height: 26px;
+    padding: 4px 3px;
+    font-size: 10px;
+  }
+  #vaaniq-mic-toggle {
+    padding: 6px;
+    font-size: 10px;
+  }
+  #vaaniq-transcript {
+    padding: 4px 6px;
+    font-size: 9px;
+    min-height: 16px;
+    max-height: 42px;
+  }
+  #vaaniq-title {
+    font-size: 14px;
+  }
+  #vaaniq-mic {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  #vaaniq-overlay {
+    width: calc(100vw - 16px);
+    right: 8px;
+    left: 8px;
+    top: 14px;
+  }
+  #vaaniq-buttons {
+    grid-template-columns: 1fr 1fr;
+    max-height: calc(3 * (24px + 4px));
+  }
+  .vaaniq-btn {
+    min-height: 24px;
+    font-size: 9px;
+    padding: 3px 2px;
+  }
+  #vaaniq-title {
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 500px) {
+  #vaaniq-overlay {
+    top: 8px;
+    max-height: calc(100vh - 16px);
+  }
+  #vaaniq-transcript {
+    min-height: 14px;
+    max-height: 32px;
+  }
+  #vaaniq-buttons {
+    max-height: calc(3 * (22px + 4px));
+  }
+  .vaaniq-btn {
+    min-height: 22px;
+  }
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  #vaaniq-mic.active {
+    animation: none;
+  }
+  #vaaniq-overlay,
+  #vaaniq-overlay * {
+    transition: none !important;
+  }
+}
