@@ -6,11 +6,11 @@
 
 <div align="center">
 
-<img src="docs/screenshots/vaaniq-logo.svg" alt="Vaaniq logo" width="120" height="84" />
+<img src="docs/screenshots/logo.png" alt="Vaaniq logo" width="120" height="84" />
 
 # Vaaniq
 
-**Voice control for YouTube — pure local, no backend, no cloud.**
+**Voice control for YouTube**
 
 Say it. Watch it. That's it.
 
@@ -38,41 +38,37 @@ The voice engine uses the browser's built-in `SpeechRecognition` API. All comman
 
 ## Screenshots
 
-> Drop your own captures into `docs/screenshots/` using the filenames below.
 
 ### 1. Full overlay on YouTube
 
-<img src="docs/screenshots/overlay-full.png" alt="Vaaniq full overlay docked top-right on a YouTube video page" width="900" />
+<img src="docs/screenshots/1.png" alt="Vaaniq full overlay docked top-right on a YouTube video page" width="900" />
 
 *The glass-morphism panel docked in the top-right corner. Drag it anywhere by the header.*
 
 ### 2. Listening state — live transcript
 
-<img src="docs/screenshots/overlay-listening.png" alt="Vaaniq overlay showing a live voice transcript and glowing logo" width="900" />
+<img src="docs/screenshots/2.png" alt="Vaaniq overlay showing a live voice transcript and glowing logo" width="900" />
 
 *The logo pulses while the mic is live. The transcript shows exactly what Vaaniq heard.*
 
 ### 3. Minimized — logo only
 
-<img src="docs/screenshots/overlay-minimized.png" alt="Vaaniq minimized to a single logo pill" width="900" />
+<img src="docs/screenshots/4.png" alt="Vaaniq minimized to a single logo pill" width="900" />
 
 *Click **—** to collapse to just the logo. Click the logo to expand again.*
 
 ### 4. Idle auto-hide — floating pill
 
-<img src="docs/screenshots/overlay-pill.png" alt="Vaaniq floating pill after 30 seconds of inactivity" width="900" />
+<img src="docs/screenshots/4.png" alt="Vaaniq floating pill after 30 seconds of inactivity" width="900" />
 
 *After 30 seconds of no interaction, the panel fades into a floating pill. Voice commands keep working — the green dot means the mic is still live.*
 
 ### 5. Dark mode
 
-<img src="docs/screenshots/overlay-dark.png" alt="Vaaniq overlay in dark mode" width="900" />
+<img src="docs/screenshots/3.png" alt="Vaaniq overlay in dark mode" width="900" />
 
 *Automatically follows your system theme, or force it with the `vaaniq-dark` class.*
 
-### 6. Command flash feedback
-
-<img src="docs/screenshots/overlay-flash.png" alt="Command button flashing purple after a voice command fires" width="900" />
 
 *Every executed command flashes purple so you get instant visual confirmation.*
 
